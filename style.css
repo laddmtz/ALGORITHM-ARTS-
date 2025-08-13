@@ -1,0 +1,259 @@
+@keyframes glowing {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: var(--portal-link-shadow); }
+    50% { transform: scale(1.02); box-shadow: var(--portal-link-hover-shadow); }
+    100% { transform: scale(1); box-shadow: var(--portal-link-shadow); }
+}
+
+:root {
+    /* Dark Theme (Default) */
+    --body-bg-gradient-start: #0a0a2a;
+    --body-bg-gradient-end: #030310;
+    --body-before-bg-gradient: linear-gradient(45deg, #000033, #000066, #330033, #660066, #330033, #000066, #000033);
+    --primary-text-color: #00ffff;
+    --secondary-text-color: #99ffff; /* Subtitle */
+    --tertiary-text-color: #b3e5fc; /* Portal link description */
+    --container-bg: rgba(10, 10, 30, 0.8);
+    --container-border: #00ffff;
+    --container-shadow: 0 0 30px rgba(0, 255, 255, 0.6), inset 0 0 15px rgba(0, 255, 255, 0.3);
+    --logo-shadow: drop-shadow(0 0 20px rgba(0, 255, 255, 0.9));
+    --h1-text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+    --portal-link-bg: rgba(0, 50, 50, 0.6);
+    --portal-link-hover-bg: rgba(0, 80, 80, 0.8);
+    --portal-link-border: #00ffff;
+    --portal-link-hover-border: #99ffff;
+    --portal-link-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    --portal-link-hover-shadow: 0 0 25px rgba(0, 255, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.4);
+    --portal-icon-filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.7));
+    --portal-h2-text-shadow: 0 0 8px #00ffff;
+    --theme-toggle-color: #00ffff;
+    --theme-toggle-bg: rgba(0, 50, 50, 0.6);
+    --theme-toggle-hover-bg: rgba(0, 80, 80, 0.8);
+    --theme-icon-display-sun: none;
+    --theme-icon-display-moon: block;
+}
+
+body[data-theme="light"] {
+    /* Light Theme */
+    --body-bg-gradient-start: #f0f8ff;
+    --body-bg-gradient-end: #e0f0ff;
+    --body-before-bg-gradient: linear-gradient(45deg, #ffffff, #f0f0f0, #e0e0e0, #d0d0d0, #e0e0e0, #f0f0f0, #ffffff);
+    --primary-text-color: #333333;
+    --secondary-text-color: #555555;
+    --tertiary-text-color: #666666;
+    --container-bg: rgba(255, 255, 255, 0.9);
+    --container-border: #cccccc;
+    --container-shadow: 0 0 15px rgba(0, 0, 0, 0.1), inset 0 0 8px rgba(0, 0, 0, 0.05);
+    --logo-shadow: drop-shadow(0 0 10px rgba(0, 0, 0, 0.2));
+    --h1-text-shadow: none; /* No strong glow in light theme */
+    --portal-link-bg: rgba(240, 240, 240, 0.9);
+    --portal-link-hover-bg: rgba(220, 220, 220, 1);
+    --portal-link-border: #bbbbbb;
+    --portal-link-hover-border: #999999;
+    --portal-link-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    --portal-link-hover-shadow: 0 0 15px rgba(0, 0, 0, 0.25), 0 0 20px rgba(0, 0, 0, 0.1);
+    --portal-icon-filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2)); /* Darker shadow for light theme */
+    --portal-h2-text-shadow: none; /* No strong glow in light theme */
+    --theme-toggle-color: #333333;
+    --theme-toggle-bg: rgba(240, 240, 240, 0.9);
+    --theme-toggle-hover-bg: rgba(220, 220, 220, 1);
+    --theme-icon-display-sun: block;
+    --theme-icon-display-moon: none;
+}
+
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-text-color);
+    background: linear-gradient(135deg, var(--body-bg-gradient-start), var(--body-bg-gradient-end));
+    overflow: hidden; /* Hide potential scroll bars from background animation */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1; /* Ensure content is above the pseudo-element background */
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--body-before-bg-gradient);
+    background-size: 400% 400%;
+    animation: glowing 20s ease infinite;
+    z-index: -1;
+    opacity: 0.3; /* Subtle glow */
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--theme-toggle-bg);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 100;
+}
+
+.theme-toggle:hover {
+    background: var(--theme-toggle-hover-bg);
+    transform: scale(1.05);
+}
+
+.theme-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--theme-toggle-color);
+    transition: color 0.3s ease;
+}
+
+#moon-icon {
+    display: var(--theme-icon-display-moon);
+}
+
+#sun-icon {
+    display: var(--theme-icon-display-sun);
+}
+
+.main-logo {
+    width: 120px; /* Adjust size as needed */
+    height: auto;
+    margin-bottom: 20px; /* Space between logo and title */
+    filter: var(--logo-shadow);
+}
+
+.portal-container {
+    text-align: center;
+    background: var(--container-bg);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: var(--container-shadow);
+    border: 2px solid var(--container-border);
+    max-width: 900px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    color: var(--primary-text-color);
+    text-shadow: var(--h1-text-shadow);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    color: var(--secondary-text-color);
+    opacity: 0.8;
+}
+
+.portals {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.portal-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--primary-text-color);
+    background: var(--portal-link-bg);
+    border: 2px solid var(--portal-link-border);
+    border-radius: 15px;
+    padding: 25px 20px;
+    width: 250px;
+    transition: all 0.3s ease;
+    box-shadow: var(--portal-link-shadow);
+    animation: pulse 4s infinite ease-in-out;
+}
+
+.portal-link:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: var(--portal-link-hover-bg);
+    box-shadow: var(--portal-link-hover-shadow);
+    border-color: var(--portal-link-hover-border);
+}
+
+.portal-link img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+    filter: var(--portal-icon-filter);
+    transition: transform 0.3s ease;
+}
+
+.portal-link:hover img {
+    transform: scale(1.1);
+}
+
+.portal-link h2 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: var(--primary-text-color);
+    text-shadow: var(--portal-h2-text-shadow);
+}
+
+.portal-link p {
+    font-size: 0.9em;
+    color: var(--tertiary-text-color);
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .main-logo {
+        width: 100px;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+    .subtitle {
+        font-size: 1em;
+    }
+    .portal-link {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-logo {
+        width: 80px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    .portal-link {
+        padding: 20px 15px;
+    }
+    .portal-link h2 {
+        font-size: 1.5em;
+    }
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        top: 15px;
+        right: 15px;
+    }
+}
